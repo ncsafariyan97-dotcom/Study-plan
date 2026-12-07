@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZabanSara | 6-Month Study Plan</title>
+<style>
+:root{
+  --navy:#102746;--navy2:#18395f;--blue:#315d88;--ink:#243449;
+  --muted:#6d7d90;--paper:#f4f7fb;--line:#dce5ef;--white:#fff;
+  --pale:#eaf1f8;--accent:#b7cbe0;--shadow:0 18px 50px rgba(13,35,62,.13)
+}
+*{box-sizing:border-box}
+body{margin:0;background:#e9eef4;color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+button{font:inherit}
+.app{min-height:100vh;padding:26px 18px 34px}
+.topbar{max-width:1120px;margin:0 auto 18px;display:flex;align-items:center;justify-content:space-between;color:var(--navy)}
+.brand{font-size:17px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.brand span{display:block;font-size:9px;letter-spacing:2.6px;color:#7a8da4;margin-top:4px;font-weight:600}
+.top-note{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#71849a}
+.stage{max-width:1120px;margin:auto}
+.deck{position:relative;min-height:650px;background:var(--white);border:1px solid #dce4ed;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.deck:before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:linear-gradient(180deg,var(--navy),#52799f)}
+.slide{display:none;min-height:650px;padding:48px 66px 34px 76px;animation:appear .3s ease}
+.slide.active{display:flex;flex-direction:column}
+@keyframes appear{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.kicker{display:flex;align-items:center;gap:12px;color:#69819a;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+.kicker:before{content:"";width:28px;height:2px;background:#9bb2ca}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-2px;color:var(--navy);margin-bottom:18px}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-1px;color:var(--navy);margin-bottom:18px}
+h3{font-size:16px;color:var(--navy);margin-bottom:10px}
+.lead{font-size:19px;line-height:1.65;color:#52657a;max-width:760px}
+.sublead{font-size:14px;color:#718196;line-height:1.7;max-width:760px}
+.rule{height:1px;background:var(--line);margin:22px 0}
+.pill{display:inline-flex;align-items:center;border:1px solid #d6e1ec;background:#f7f9fc;color:#526b85;border-radius:99px;padding:7px 12px;font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+.hero{background:linear-gradient(135deg,#102746 0%,#1d426b 68%,#355f87 100%);color:white;min-height:650px;justify-content:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:-120px;top:-150px;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025)}
+.hero .kicker{color:#c4d5e6}
+.hero h1{color:white;max-width:760px}
+.hero .lead{color:#d8e4ef;max-width:690px}
+.hero .sublead{color:#b9cadd}
+.hero .pill{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#e5edf5}
+.hero .hero-mark{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#c5d5e5;margin-bottom:22px;font-weight:800}
+.hero .hero-bottom{margin-top:40px;display:flex;gap:10px;flex-wrap:wrap}
+.content-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;margin-top:12px}
+.panel{background:#f7f9fc;border:1px solid var(--line);border-radius:15px;padding:21px}
+.panel.dark{background:var(--navy);border-color:var(--navy);color:#edf4fa}
+.panel.dark h3{color:white}
+.panel.dark p,.panel.dark li{color:#d7e3ef}
+.panel p:last-child{margin-bottom:0}
+.panel p,.panel li{font-size:14px;line-height:1.7;color:#52657a}
+ul{padding-left:20px;margin:8px 0 0}
+li{padding:3px 0}
+.question{font-size:18px;line-height:1.5;font-weight:650;color:#263c54;padding:13px 0;border-bottom:1px solid var(--line)}
+.question:last-child{border:0}
+.callout{border-left:3px solid #7998b7;background:#eef3f8;padding:15px 18px;border-radius:0 10px 10px 0;margin-top:20px;color:#344d67;font-size:14px;line-height:1.65}
+.callout strong{color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:16px}
+.stepbox{border:1px solid var(--line);border-radius:13px;padding:17px;background:#fbfcfe}
+.stepbox b{display:block;color:var(--navy);font-size:13px;margin-bottom:6px}
+.stepbox span{font-size:13px;line-height:1.55;color:#66788c}
+.example-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.example{background:#f1f5f9;border:1px solid #dce5ef;border-radius:9px;padding:10px 13px;color:#29435f;font-size:14px;font-weight:600}
+.round{display:grid;grid-template-columns:46px 1fr;gap:13px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.round:last-child{border:0}
+.round-no{width:36px;height:36px;border-radius:50%;background:#e8eff6;color:#244668;display:grid;place-items:center;font-weight:800}
+.round p{font-size:14px;line-height:1.65;color:#586c81;margin:0}
+.round strong{color:var(--navy)}
+.number{font-size:12px;color:#7b91a8;font-weight:800;letter-spacing:1px}
+.footer{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);color:#75869a;font-size:10px;letter-spacing:1.1px;text-transform:uppercase}
+.footer strong{color:#435d78;letter-spacing:1.3px}
+.controls{max-width:1120px;margin:18px auto 0;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.navgroup{display:flex;gap:9px}
+.navbtn{border:1px solid #cbd7e3;background:white;color:var(--navy);border-radius:10px;padding:11px 17px;font-weight:700;cursor:pointer;transition:.2s}
+.navbtn:hover{background:#edf3f8;border-color:#a9bdd1}
+.navbtn.primary{background:var(--navy);color:white;border-color:var(--navy)}
+.navbtn:disabled{opacity:.35;cursor:not-allowed}
+.progress-wrap{display:flex;align-items:center;gap:12px;flex:1;max-width:400px}
+.progress{height:5px;background:#d6e0ea;border-radius:99px;overflow:hidden;flex:1}
+.progress>span{display:block;height:100%;width:0;background:#315d88;transition:width .25s}
+.counter{font-size:12px;color:#657991;font-weight:700;white-space:nowrap}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:15px auto 0;max-width:900px}
+.dot{width:8px;height:8px;border:0;border-radius:50%;background:#c4d0dc;cursor:pointer;padding:0}
+.dot.active{background:#18395f;transform:scale(1.3)}
+@media(max-width:720px){
+ .app{padding:14px 10px 24px}.deck{min-height:680px;border-radius:15px}
+ .slide{padding:32px 24px 25px 30px;min-height:680px}
+ .hero{min-height:680px}.content-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
+ .top-note{display:none}.controls{flex-wrap:wrap}.progress-wrap{order:3;max-width:none;flex-basis:100%}
+ .navbtn{padding:10px 12px}.footer{font-size:9px}
+}
+@media print{
+ body{background:white}.app{padding:0}.topbar,.controls,.dots{display:none}
+ .deck{border:0;box-shadow:none}.slide{display:flex!important;page-break-after:always;min-height:95vh}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">ZabanSara<span>Learning & Development</span></div>
+    <div class="top-note">Student Development Programme</div>
+  </header>
+
+  <main class="stage">
+    <div class="deck" id="deck">
+
+      <section class="slide hero active">
+        <div class="hero-mark">ZABANSARA</div>
+        <div class="kicker">Student Development Programme</div>
+        <h1>Study<br>Plan</h1>
+        <p class="lead">A 6-Month Speaking Practice Programme</p>
+        <p class="sublead">Build confidence. Improve pronunciation. Learn to answer naturally.</p>
+        <div class="hero-bottom">
+          <span class="pill">Lecture & P.I.Q</span>
+          <span class="pill">ADC & B Levels</span>
+          <span class="pill">Six Months</span>
+        </div>
+        <div class="footer" style="border-color:rgba(255,255,255,.2);color:#c0d0df">
+          <strong style="color:white">Supervisor: Ensieh Safariyan</strong><span>01 / 08</span>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="kicker">Step 01 · Get prepared</div>
+        <h2>Prepare Your Booklets</h2>
+        <p class="lead">Prepare your Lecture and P.I.Q booklets for ADC and B levels.</p>
+        <div class="rule"></div>
+        <h3>Why do we need to practise these booklets?</h3>
+        <div class="content-grid">
+          <div class="panel">
+            <div class="question">Imagine you are a teacher.</div>
+            <div class="question">Can a teacher fail to answer these simple, basic questions correctly?</div>
+            <div class="question">Should a teacher hesitate when answering such questions?</div>
+          </div>
+          <div class="panel dark">
+            <h3>Of course not!</h3>
+            <p>Therefore, you need to master both the questions and the answers in these booklets.</p>
+            <p>Your answers should be <strong>accurate, natural, and confident.</strong></p>
+          </div>
+        </div>
+        <div class="callout"><strong>Remember:</strong> Your goal is not just to memorise answers. You need to understand them and be able to use them confidently.</div>
+        <div class="footer"><strong>Supervisor: Ensieh Safariyan</strong><span>02 / 08</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="kicker">Step 02 · Learn with video</div>
+        <h2>Use ZabanSara AI-Generated Videos</h2>
+        <p class="lead">To find sample questions and answers, visit the ZabanSara website and access the AI-generated Lecture videos for ADC and B levels.</p>
+        <div class="rule"></div>
+        <div class="content-grid">
+          <div class="panel dark">
+            <h3>What are these videos useful for?</h3>
+            <p style="font-size:20px;line-height:1.5"><strong>Think of them as having your own personal tutor!</strong></p>
+            <p>Listen, watch, repeat, and learn whenever you want.</p>
+          </div>
+          <div class="panel">
+            <h3>You can...</h3>
+            <ul>
+              <li>Listen to the videos whenever you want.</li>
+              <li>Learn the correct pronunciation.</li>
+              <li>Follow the questions and answers with beautiful visual examples.</li>
+              <li>Repeat the videos as many times as you need.</li>
+              <li>Take the test at the end of each video to check your understanding and evaluate your progress.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout"><strong>Don't skip the test!</strong> It helps you identify what you have learned and what you still need to practise.</div>
+        <div class="footer"><strong>Supervisor: Ensieh Safariyan</strong><span>03 / 08</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="kicker">Step 03 · Daily practice</div>
+        <h2>Make Use of Your Dead Time</h2>
+        <p class="lead">What is dead time?</p>
+        <p class="sublead">Dead time refers to the moments when you are doing routine activities.</p>
+        <div class="steps">
+          <div class="stepbox"><b>01 · At home</b><span>While cleaning your room.</span></div>
+          <div class="stepbox"><b>02 · On the way</b><span>On your way to the institute.</span></div>
+          <div class="stepbox"><b>03 · Getting ready</b><span>While getting ready.</span></div>
+          <div class="stepbox"><b>04 · Every day</b><span>And many other daily activities!</span></div>
+        </div>
+        <div class="rule"></div>
+        <h3>Use these moments effectively.</h3>
+        <p class="lead" style="font-size:17px">Keep listening to the videos and try to repeat exactly what you hear.</p>
+        <div class="callout"><strong>Remember:</strong> Every little practice counts!</div>
+        <div class="footer"><strong>Supervisor: Ensieh Safariyan</strong><span>04 / 08</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="kicker">Step 04 · Pronunciation practice</div>
+        <h2>Listen and Imitate!</h2>
+        <p class="lead">You might ask: <strong>“If I only imitate the speaker, what about understanding the meaning?”</strong></p>
+        <div class="callout">Don't worry! Gradually, as you listen and repeat, you will become more familiar with the meaning and structure of the sentences.</div>
+        <div class="rule"></div>
+        <h3>Supervisor's Practice Session</h3>
+        <p class="sublead">Let's practise imitation together! Choose one of the students and ask them to repeat exactly what you say. Start with simple questions and gradually move towards longer ones.</p>
+        <div class="example-list">
+          <span class="example">What is your name?</span>
+          <span class="example">How old are you?</span>
+          <span class="example">Where are you from?</span>
+          <span class="example">What did you do yesterday?</span>
+        </div>
+        <div class="footer"><strong>Supervisor: Ensieh Safariyan</strong><span>05 / 08</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="kicker">Step 04 · Two rounds</div>
+        <h2>Let's Practise It Together</h2>
+        <div class="round">
+          <div class="round-no">1</div>
+          <p><strong>Round 1 – Persian-influenced pronunciation</strong><br>Say the questions with Persian-influenced pronunciation and ask the student to repeat them.</p>
+        </div>
+        <div class="round">
+          <div class="round-no">2</div>
+          <p><strong>Round 2 – Natural English pronunciation</strong><br>Say the same questions with good English pronunciation and ask the student to imitate you exactly.</p>
+        </div>
+        <div class="round">
+          <div class="round-no">✓</div>
+          <p><strong>Encourage the student</strong><br>Finally, encourage the student and give them positive feedback.</p>
+        </div>
+        <div class="callout"><strong>Remember:</strong> You cannot imitate the audio perfectly after just one practice session. Consistency and repetition are the keys to improvement!</div>
+        <div class="footer"><strong>Supervisor: Ensieh Safariyan</strong><span>06 / 08</span></div>
+      </section>
+
+      <section class="slide">
+        <div class="kicker">Step 05 · Change your mindset</div>
+        <h2>Study Like a Teacher!</h2>
+        <p class="lead">Don't study these booklets as a student. Study them as a teacher!</p>
+        <p class="sublead">Try to master the questions and answers so well that you can answer them without hesitation.</p>
+        <div class="rule"></div>
+        <h3>Ask yourself:</h3>
+        <div class="panel">
+          <div class="question">Can I answer these questions immediately?</div>
+          <div class="question">Is my pronunciation correct?</div>
+          <div class="question">Can I answer confidently without looking at the booklet?</div>
+        </div>
+        <div class="footer"><strong>Supervisor: Ensieh Safariyan</strong><span>07 / 08</span></div>
+      </section>
+
+      <section class="slide hero">
+        <div class="kicker">Your six-month journey</div>
+        <h2 style="color:white;font-size:clamp(34px,5vw,54px)">Your 6-Month<br>Challenge!</h2>
+        <p class="lead">Practise consistently for six months.</p>
+        <p class="sublead">Each student will have an individual support partner throughout this journey.</p>
+        <div class="rule" style="background:rgba(255,255,255,.2)"></div>
+        <h3 style="color:white">Three Golden Rules</h3>
+        <div class="steps">
+          <div class="stepbox"><b>01 · Consistency</b><span>Practise a little every day.</span></div>
+          <div class="stepbox"><b>02 · Repetition</b><span>Listen and imitate as often as possible.</span></div>
+          <div class="stepbox" style="grid-column:1/-1"><b>03 · Confidence</b><span>Don't be afraid of making mistakes. Every mistake is an opportunity to improve.</span></div>
+        </div>
+        <p class="lead" style="font-size:20px;margin-top:24px;color:white"><strong>Listen. Imitate. Practise. Improve.</strong></p>
+        <p class="sublead" style="color:#d1dfec">Your six-month journey starts today. Believe in yourself. Your progress is in your hands!</p>
+        <div class="footer" style="border-color:rgba(255,255,255,.2);color:#c0d0df">
+          <strong style="color:white">Supervisor: Ensieh Safariyan</strong><span>08 / 08</span>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="controls">
+      <div class="navgroup">
+        <button class="navbtn" id="prev" aria-label="Previous slide">← Previous</button>
+        <button class="navbtn primary" id="next" aria-label="Next slide">Next →</button>
+      </div>
+      <div class="progress-wrap">
+        <span class="counter" id="counter">01 / 08</span>
+        <div class="progress"><span id="progress"></span></div>
+      </div>
+      <button class="navbtn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+    <div class="dots" id="dots" aria-label="Choose a slide"></div>
+  </main>
+</div>
+<script>
+(() => {
+ const slides=[...document.querySelectorAll('.slide')];
+ const dots=document.getElementById('dots');
+ const prev=document.getElementById('prev');
+ const next=document.getElementById('next');
+ const counter=document.getElementById('counter');
+ const progress=document.getElementById('progress');
+ let current=0;
+ slides.forEach((_,i)=>{
+   const b=document.createElement('button');
+   b.className='dot'+(i===0?' active':'');
+   b.type='button'; b.setAttribute('aria-label','Go to slide '+(i+1));
+   b.addEventListener('click',()=>show(i)); dots.appendChild(b);
+ });
+ const dotEls=[...dots.children];
+ function show(i){
+   current=Math.max(0,Math.min(slides.length-1,i));
+   slides.forEach((s,n)=>s.classList.toggle('active',n===current));
+   dotEls.forEach((d,n)=>d.classList.toggle('active',n===current));
+   const label=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+   counter.textContent=label;
+   progress.style.width=((current+1)/slides.length*100)+'%';
+   prev.disabled=current===0; next.disabled=current===slides.length-1;
+ }
+ prev.addEventListener('click',()=>show(current-1));
+ next.addEventListener('click',()=>show(current+1));
+ document.addEventListener('keydown',e=>{
+   if(e.key==='ArrowRight')show(current+1);
+   if(e.key==='ArrowLeft')show(current-1);
+ });
+ let startX=0;
+ document.getElementById('deck').addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX},{passive:true});
+ document.getElementById('deck').addEventListener('touchend',e=>{
+   const dx=e.changedTouches[0].screenX-startX;
+   if(Math.abs(dx)>55)show(current+(dx<0?1:-1));
+ },{passive:true});
+ show(0);
+})();
+</script>
+</body>
+</html>
